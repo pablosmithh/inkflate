@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>inkflate · Puff-Stifte: malen, föhnen, PUFF!</title>
+<meta name="description" content="inkflate Puff-Stifte: die Tinte, die aufgeht. Kinder malen, ein Erwachsener föhnt kurz drüber und die Zeichnung geht in 3D auf wie kleine Wolken. 12 Farben im Set.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="kinora-nivel" content="vitrine">
+<meta name="theme-color" content="#fbf6ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="inkflate · Malen. Föhnen. PUFF!">
+<meta property="og:description" content="Die Tinte, die aufgeht: 12 Puff-Stifte, die unter dem Föhn in 3D aufgehen.">
+<meta property="og:url" content="https://pablosmithh.github.io/inkflate/">
+<meta property="og:image" content="https://pablosmithh.github.io/inkflate/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fbf6ee'/%3E%3Cpath d='M32 6C32 6 13 28 13 40a19 19 0 0 0 38 0C51 28 32 6 32 6z' fill='%23ff3d8b' stroke='%231d2a5c' stroke-width='4'/%3E%3Cellipse cx='23' cy='34' rx='4.5' ry='7' fill='%23fff' opacity='.75'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+@font-face{font-family:"Bagel Fat One";font-weight:400;src:url(fontes/BagelFatOne-400.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Nunito";font-weight:500;src:url(fontes/Nunito-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:800;src:url(fontes/Nunito-800.woff2) format("woff2");font-display:swap}
+:root{--papier:#fbf6ee;--karton:#f3eadb;--tinte:#1d2a5c;--himmel:#3fa7ff;--sonne:#ffd23f;--rosa:#ff5fa2;--rot:#ff4d4d;--gruen:#2fc26b;--grau:#5d6684;
+  --d:"Bagel Fat One",ui-rounded,system-ui,sans-serif;--b:"Nunito",ui-rounded,system-ui,sans-serif;--g:clamp(18px,4vw,64px);--e:cubic-bezier(.23,1,.32,1);--feder:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+html{background:var(--papier);color:var(--tinte);font:500 clamp(16px,1.05vw,18px)/1.6 var(--b);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--himmel);outline-offset:4px;border-radius:12px}
+.klein{font:800 14px/1.2 var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--grau)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:.8em 1.6em;border-radius:999px;border:0;background:var(--tinte);color:#fff;font:800 16px/1 var(--b);text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #0d1640;transition:transform .18s var(--feder),box-shadow .18s}
+.bt:hover{transform:translateY(-2px);box-shadow:0 8px 0 #0d1640}
+.bt:active{transform:translateY(4px);box-shadow:0 2px 0 #0d1640}
+.bt.sonne{background:var(--sonne);color:var(--tinte);box-shadow:0 6px 0 #d9a800}
+.bt.sonne:hover{box-shadow:0 8px 0 #d9a800}.bt.sonne:active{box-shadow:0 2px 0 #d9a800}
+.bt.leer{background:#fff;color:var(--tinte);box-shadow:0 6px 0 #d8cfbf,inset 0 0 0 2px var(--tinte)}
+.vorschau{background:var(--tinte);color:#fff;text-align:center;font:800 14px/1.3 var(--b);letter-spacing:.08em;padding:9px var(--g)}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--g);background:rgba(251,246,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px dashed rgba(29,42,92,.12)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo .marke{width:34px;height:37px;transition:transform .4s var(--feder)}
+.logo:hover .marke{transform:scale(1.12) rotate(-8deg)}
+.wortmarke{display:inline-flex;font:400 32px/1 var(--d);letter-spacing:-.01em}
+.wortmarke i{font-style:normal;color:var(--c);text-shadow:0 .07em 0 var(--tinte);transition:transform .35s var(--feder)}
+.wortmarke i:nth-child(1){--c:#ff4d4d}.wortmarke i:nth-child(2){--c:#ff9f1c}.wortmarke i:nth-child(3){--c:#ffc21a}.wortmarke i:nth-child(4){--c:#2fc26b}
+.wortmarke i:nth-child(5){--c:#3fa7ff}.wortmarke i:nth-child(6){--c:#3355ff}.wortmarke i:nth-child(7){--c:#8a5cff}.wortmarke i:nth-child(8){--c:#ff3d8b}
+.logo:hover .wortmarke i{transform:translateY(-3px) scale(1.08)}
+.logo:hover .wortmarke i:nth-child(even){transform:translateY(-1px) scale(1.05)}
+.menu{display:flex;gap:6px}
+.menu a{display:inline-flex;align-items:center;min-height:42px;padding:0 1em;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:background-color .2s}
+.menu a:hover{background:#fff}
+.korb-bt{position:relative;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:inset 0 0 0 2px var(--tinte);cursor:pointer;display:grid;place-items:center;color:var(--tinte);transition:transform .18s var(--feder)}
+.korb-bt:active{transform:scale(.92)}
+.korb-bt b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--rosa);color:#fff;font:800 14px/22px var(--b);text-align:center;transform:scale(0);transition:transform .3s var(--feder)}
+.korb-bt b.da{transform:scale(1)}
+
+/* HERO: du bist der Föhn */
+.heroi{position:relative;min-height:calc(100svh - 110px);padding:clamp(20px,4vh,40px) var(--g) clamp(30px,6vh,60px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--papier) 60%)}
+.heroi::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(29,42,92,.08) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+.heroi .oben{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.heroi .oben .klein b{color:var(--rosa)}
+.wort-flaeche{position:relative;z-index:1;min-height:300px;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#puffWort{position:absolute;inset:0;width:100%;height:100%}
+.foehn{position:absolute;left:0;top:0;z-index:5;width:96px;height:96px;margin:-48px 0 0 -14px;pointer-events:none;transform:translate(-200px,-200px);will-change:transform}
+.foehn svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(29,42,92,.25))}
+.heroi .unten{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:end}
+.heroi h1{font-size:clamp(38px,4.6vw,76px)}
+.heroi h1 span{color:var(--himmel)}
+.heroi .text p{margin-top:16px;max-width:46ch;font-size:1.08em;color:#3b4570}
+.heroi .aktion{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.heroi .aktion .knoepfe{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.tipp{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--grau)}
+.tipp i{width:10px;height:10px;border-radius:50%;background:var(--rosa);animation:pulsi 1.6s infinite}
+@keyframes pulsi{0%{box-shadow:0 0 0 0 rgba(255,95,162,.6)}80%{box-shadow:0 0 0 12px rgba(255,95,162,0)}}
+.nochmal{border:0;background:none;font:800 14px/1 var(--b);color:var(--tinte);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:40px;padding:0 4px}
+
+/* Laufband */
+.band{background:var(--tinte);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:10px -10px}
+.band .spur{display:inline-flex;gap:40px;animation:laufen 28s linear infinite;font:400 26px/1 var(--d)}
+.band .spur span{display:inline-flex;align-items:center;gap:40px}
+.band .spur span::after{content:"☁";color:var(--sonne)}
+@keyframes laufen{to{transform:translateX(-50%)}}
+
+/* So geht's */
+.schritte{padding:clamp(90px,14vh,160px) var(--g)}
+.schritte .titel{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.schritte h2{font-size:clamp(44px,6vw,104px)}
+.schritte .titel p{max-width:34ch;color:#3b4570}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px);margin-top:clamp(40px,7vh,80px);list-style:none;padding:0;counter-reset:n}
+.drei li{counter-increment:n;background:#fff;border-radius:28px;padding:14px 14px 26px;box-shadow:0 10px 0 var(--karton),0 30px 60px -30px rgba(29,42,92,.25);transform:rotate(var(--r,0deg));transition:transform .4s var(--feder)}
+.drei li:nth-child(1){--r:-1.5deg}.drei li:nth-child(2){--r:1deg}.drei li:nth-child(3){--r:-.6deg}
+.drei li:hover{transform:rotate(0) translateY(-6px)}
+.drei img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.drei li b{display:flex;align-items:center;gap:12px;margin:18px 8px 8px;font:400 30px/1 var(--d)}
+.drei li b::before{content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c,var(--himmel));color:#fff;font:400 22px/1 var(--d)}
+.drei li:nth-child(1){--c:var(--rosa)}.drei li:nth-child(2){--c:var(--himmel)}.drei li:nth-child(3){--c:var(--gruen)}
+.drei li p{margin:0 8px;color:#3b4570}
+
+/* Das Set: 3D */
+.set{position:relative;background:linear-gradient(180deg,#e8f4ff 0%,#d4ebff 100%);border-radius:44px;margin:0 clamp(8px,1.5vw,20px);padding:clamp(70px,11vh,120px) var(--g);overflow:hidden}
+.set-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:center}
+.set h2{font-size:clamp(44px,5.6vw,96px)}
+.set h2 em{font-style:normal;color:var(--rosa)}
+.set .info p{margin-top:18px;max-width:40ch;color:#3b4570}
+.farben{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.farben button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;border:0;background:#fff;font:800 14px/1 var(--b);color:var(--tinte);cursor:pointer;box-shadow:0 3px 0 rgba(29,42,92,.12);transition:transform .2s var(--feder)}
+.farben button i{width:22px;height:22px;border-radius:50%;background:var(--f)}
+.farben button[aria-pressed="true"]{box-shadow:0 3px 0 rgba(29,42,92,.12),inset 0 0 0 2px var(--tinte);transform:translateY(-2px)}
+.buehne{position:relative;aspect-ratio:1/1;max-height:76svh;width:100%;cursor:grab;touch-action:pan-y}
+.buehne:active{cursor:grabbing}
+.buehne canvas{position:absolute;inset:0;width:100%;height:100%}
+.buehne .dreh{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.8);font:800 14px/1 var(--b);pointer-events:none;white-space:nowrap}
+.buehne .ersatz{position:absolute;inset:10%;display:none;place-items:center;text-align:center;font:400 30px/1.1 var(--d)}
+.ohne3d .buehne .ersatz{display:grid}
+
+/* Selber malen */
+.malen{padding:clamp(90px,14vh,160px) var(--g)}
+.malen .titel{text-align:center;max-width:760px;margin:0 auto}
+.malen h2{font-size:clamp(44px,6vw,104px)}
+.malen .titel p{margin-top:16px;color:#3b4570}
+.blatt-rahmen{position:relative;margin:clamp(36px,6vh,60px) auto 0;max-width:1100px;background:#fff;border-radius:30px;box-shadow:0 12px 0 var(--karton),0 40px 80px -40px rgba(29,42,92,.35);padding:14px}
+.werkzeuge{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 6px 14px}
+.stifte{display:flex;gap:6px;flex-wrap:wrap}
+.stifte button{width:42px;height:42px;border-radius:50%;border:0;background:var(--f);cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);transition:transform .2s var(--feder)}
+.stifte button[aria-pressed="true"]{transform:scale(1.18);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 0 0 3px #fff,0 0 0 5px var(--tinte)}
+.werkzeuge .rechts{display:flex;gap:10px;flex-wrap:wrap}
+.werkzeuge .bt{min-height:46px;padding:.6em 1.2em;font-size:15px}
+.blatt{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#fffdf8;background-image:linear-gradient(rgba(63,167,255,.12) 1px,transparent 1px);background-size:100% 32px;touch-action:none;cursor:crosshair}
+.blatt canvas{position:absolute;inset:0;width:100%;height:100%}
+.blatt .leer-hinweis{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(22px,3vw,40px)/1.1 var(--d);color:rgba(29,42,92,.22);pointer-events:none;text-align:center;padding:20px;transition:opacity .3s}
+.blatt.foehnt{cursor:none}
+.blatt .foehn{width:84px;height:84px;margin:-42px 0 0 -12px}
+
+/* Geschenk */
+.geschenk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(40px,8vh,90px) var(--g) clamp(90px,14vh,160px)}
+.geschenk figure{margin:0;border-radius:32px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 12px 0 var(--karton)}
+.geschenk figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.geschenk h2{font-size:clamp(42px,5.4vw,92px)}
+.geschenk h2 span{color:var(--rot)}
+.geschenk p{margin-top:18px;max-width:40ch;color:#3b4570}
+.geschenk ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.geschenk li{display:flex;gap:12px;align-items:center;font-weight:800}
+.geschenk li::before{content:"";width:26px;height:26px;flex:none;border-radius:50%;background:var(--sonne) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%231d2a5c' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* Kaufen */
+.kaufen{padding:0 var(--g) clamp(90px,14vh,160px)}
+.karte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;background:var(--tinte);color:#fff;border-radius:44px;padding:clamp(30px,5vw,70px);position:relative;overflow:hidden}
+.karte::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(63,167,255,.45),transparent 70%)}
+.karte h2{font-size:clamp(44px,5.6vw,96px)}
+.karte h2 span{color:var(--sonne)}
+.karte .klein{color:#aab4d8}
+.karte ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#d6dcf3}
+.karte ul li::before{content:"☁ ";color:var(--sonne)}
+.kauf{position:relative;z-index:1;background:#fff;color:var(--tinte);border-radius:30px;padding:clamp(22px,3vw,36px);box-shadow:0 10px 0 #0d1640}
+.kauf .preis{display:flex;align-items:baseline;gap:12px}
+.kauf .preis b{font:400 clamp(44px,4.6vw,68px)/1 var(--d)}
+.kauf .preis span{font-weight:800;color:var(--grau)}
+.kauf .hinweis-preis{margin-top:6px;font-size:14px;color:var(--grau)}
+.menge{display:flex;align-items:center;gap:6px;margin:22px 0 16px}
+.menge button{width:48px;height:48px;border-radius:50%;border:0;background:var(--karton);font:800 22px/1 var(--b);color:var(--tinte);cursor:pointer;transition:transform .15s var(--feder)}
+.menge button:active{transform:scale(.9)}
+.menge output{min-width:48px;text-align:center;font:400 28px/1 var(--d)}
+.kauf .bt{width:100%}
+.kauf .klein-text{margin-top:14px;font-size:14px;color:var(--grau);text-align:center}
+
+/* Fragen */
+.fragen{padding:0 var(--g) clamp(90px,14vh,160px);max-width:980px;margin:0 auto}
+.fragen h2{font-size:clamp(42px,5.4vw,88px);text-align:center;margin-bottom:clamp(30px,5vh,50px)}
+details{background:#fff;border-radius:22px;margin-bottom:12px;box-shadow:0 5px 0 var(--karton);overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font:800 18px/1.3 var(--b);min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--papier);font:400 22px/1 var(--d);transition:transform .3s var(--feder)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:#3b4570}
+
+/* Fuss */
+.fuss{background:var(--tinte);color:#cfd6f0;padding:clamp(60px,10vh,100px) var(--g) 28px;border-radius:44px 44px 0 0}
+.fuss .slogan{text-align:center;font:400 clamp(26px,3vw,44px)/1 var(--d);color:#fff}
+.fuss .slogan b{font-weight:400;color:var(--sonne)}
+.gross-flaeche{position:relative;height:clamp(140px,20vw,320px);margin-top:20px;cursor:none;touch-action:pan-y}
+.gross-flaeche canvas{position:absolute;inset:0;width:100%;height:100%}
+.fuss .zeile{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:14px}
+
+/* Warenkorb */
+.schublade{position:fixed;inset:0;z-index:80;pointer-events:none}
+.schublade .schleier{position:absolute;inset:0;background:rgba(29,42,92,.35);opacity:0;transition:opacity .3s}
+.schublade .panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--papier);padding:24px;display:flex;flex-direction:column;gap:18px;transform:translateX(100%);transition:transform .45s var(--e);box-shadow:-20px 0 60px rgba(29,42,92,.2)}
+.schublade.offen{pointer-events:auto}
+.schublade.offen .schleier{opacity:1}
+.schublade.offen .panel{transform:none}
+.panel .zu{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font:800 20px/1 var(--b);cursor:pointer;box-shadow:inset 0 0 0 2px var(--tinte);color:var(--tinte)}
+.panel h3{font-size:36px}
+.posten{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px}
+.posten .bildchen{width:64px;height:64px;border-radius:14px;background:conic-gradient(from 0deg,var(--rot),#ff9f1c,var(--sonne),var(--gruen),var(--himmel),#8a5cff,var(--rosa),var(--rot));flex:none}
+.posten b{display:block}
+.posten span{font-size:14px;color:var(--grau)}
+.summe{display:flex;justify-content:space-between;font:400 24px/1 var(--d);margin-top:auto}
+.panel .klein-text{font-size:14px;color:var(--grau)}
+.panel .leer{color:var(--grau)}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .heroi .unten,.set-raster,.geschenk,.karte{grid-template-columns:1fr}
+  .heroi .aktion{align-items:flex-start}.heroi .aktion .knoepfe{justify-content:flex-start}
+  .drei{grid-template-columns:1fr}
+  .wort-flaeche{min-height:200px}
+  .blatt{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){.band .spur,.tipp i{animation:none}}
+</style>
+</head>
+<body>
+<div class="vorschau">Vorschau · inkflate ist noch nicht im Verkauf</div>
+<header class="kopf">
+  <a class="logo" href="#" aria-label="inkflate, Startseite"><svg class="marke" viewBox="0 0 48 52" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc2"/><stop offset=".55" stop-color="#ff3d8b"/><stop offset="1" stop-color="#8a5cff"/></linearGradient></defs><path d="M24 3C24 3 7 22 7 33a17 17 0 0 0 34 0C41 22 24 3 24 3z" fill="url(#gt)" stroke="#1d2a5c" stroke-width="3"/><ellipse cx="16.5" cy="27" rx="4" ry="6.5" fill="#fff" opacity=".75" transform="rotate(22 16.5 27)"/><circle cx="31" cy="43" r="2.6" fill="#fff" opacity=".55"/><circle cx="36" cy="37" r="1.8" fill="#fff" opacity=".55"/><circle cx="19" cy="36" r="2" fill="#1d2a5c"/><circle cx="29" cy="36" r="2" fill="#1d2a5c"/><path d="M21.5 40.5q2.5 2.4 5 0" stroke="#1d2a5c" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="wortmarke" aria-hidden="true"><i>i</i><i>n</i><i>k</i><i>f</i><i>l</i><i>a</i><i>t</i><i>e</i></span></a>
+  <nav class="menu" aria-label="Menü"><a href="#so">So geht's</a><a href="#set">Das Set</a><a href="#malen">Selber malen</a><a href="#fragen">Fragen</a></nav>
+  <button class="korb-bt" id="korbBt" type="button" aria-label="Warenkorb öffnen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="korbZahl">0</b></button>
+</header>
+
+<main>
+<section class="heroi" aria-labelledby="h-t">
+  <div class="oben"><p class="klein">Puff-Stifte · <b>12 Farben</b></p><span class="tipp" id="tipp"><i></i>Bewege die Maus: du bist der Föhn</span></div>
+  <div class="wort-flaeche" id="wortFlaeche">
+    <canvas id="puffWort" role="img" aria-label="Das Wort PUFF in bunten Buchstaben, die unter dem Föhn in 3D aufgehen wie kleine Wolken"></canvas>
+    <div class="foehn" id="foehnHero" aria-hidden="true"></div>
+  </div>
+  <div class="unten">
+    <div class="text"><h1 id="h-t">Malen. Föhnen. <span>PUFF!</span></h1><p>Die Stifte, deren Farbe wie kleine Wolken aufgeht: Kinder malen, ein Erwachsener föhnt kurz drüber, und die Zeichnung wird 3D.</p></div>
+    <div class="aktion"><div class="knoepfe"><a class="bt sonne" href="#kaufen">Set holen · CHF 24.90</a><a class="bt leer" href="#so">So geht's</a></div><button class="nochmal" id="nochmal" type="button">Nochmal flach machen</button></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="spur"><span>Malen</span><span>Föhnen</span><span>PUFF!</span><span>12 Farben</span><span>Aus Papier wird 3D</span><span>Malen</span><span>Föhnen</span><span>PUFF!</span><span>12 Farben</span><span>Aus Papier wird 3D</span></div></div>
+
+<section class="schritte" id="so" aria-labelledby="s-t">
+  <div class="titel"><div><p class="klein">So geht's</p><h2 id="s-t" style="margin-top:14px">Drei Schritte. Ein Wow.</h2></div><p>Kein Basteln, kein Kleben. Nur ein Blatt Papier, die Stifte und der Föhn, den ihr sowieso zu Hause habt.</p></div>
+  <ol class="drei" data-entra="filhos">
+    <li><img src="img/malen.webp" alt="Kinderhände malen eine pinke Blume mit einem dicken Filzstift" width="1216" height="832" loading="lazy"><b>Malen</b><p>Dick malen, ruhig mit viel Farbe. Kurz trocknen lassen.</p></li>
+    <li><img src="img/foehnen.webp" alt="Ein Föhn bläst warme Luft über eine bunte Kinderzeichnung" width="1216" height="832" loading="lazy"><b>Föhnen</b><p>Ein Erwachsener föhnt warm über die Zeichnung, etwa eine Minute.</p></li>
+    <li><img src="img/puff-macro.webp" alt="Nahaufnahme: ein Regenbogen, eine Sonne und eine Wolke, die Farbe ist dreidimensional aufgegangen" width="1344" height="768" loading="lazy"><b>PUFF!</b><p>Die Farbe geht auf und wird weich und erhaben, wie kleine Wolken.</p></li>
+  </ol>
+</section>
+
+<section class="set" id="set" aria-labelledby="set-t">
+  <div class="set-raster">
+    <div class="info">
+      <p class="klein">Das Set</p>
+      <h2 id="set-t" style="margin-top:14px">12 Farben. <em>Unendlich</em> Wolken.</h2>
+      <p>Zum Drehen ziehen. Tippe auf eine Farbe, und der Stift kommt aus der Schachtel.</p>
+      <ul class="farben" id="farben" aria-label="Die 12 Farben"></ul>
+    </div>
+    <div class="buehne" id="buehne"><canvas id="setCv" aria-label="Die inkflate-Schachtel mit 12 bunten Stiften in 3D, zum Drehen ziehen"></canvas><span class="dreh">↔ Zum Drehen ziehen</span><div class="ersatz">12 Puff-Stifte in einer Schachtel</div></div>
+  </div>
+</section>
+
+<section class="malen" id="malen" aria-labelledby="m-t">
+  <div class="titel"><p class="klein">Selber malen</p><h2 id="m-t" style="margin-top:14px">Probier's hier aus.</h2><p>Male etwas aufs Blatt, dann drück „Föhnen“ und fahr mit dem Föhn darüber.</p></div>
+  <div class="blatt-rahmen">
+    <div class="werkzeuge">
+      <div class="stifte" id="stifte" role="group" aria-label="Stiftfarbe wählen"></div>
+      <div class="rechts"><button class="bt sonne" id="foehnBt" type="button" aria-pressed="false">Föhnen</button><button class="bt leer" id="loeschen" type="button">Neues Blatt</button></div>
+    </div>
+    <div class="blatt" id="blatt"><canvas id="malCv" role="img" aria-label="Zeichenblatt: hier malen und danach mit dem Föhn aufgehen lassen"></canvas><div class="leer-hinweis" id="leerHinweis">Hier malen ✏️</div><div class="foehn" id="foehnBlatt" aria-hidden="true" hidden></div></div>
+  </div>
+</section>
+
+<section class="geschenk" aria-labelledby="g-t">
+  <figure data-entra><img src="img/geschenk.webp" alt="Geschenkschachtel unter dem Weihnachtsbaum mit bunten Stiften und einem Regenbogen" width="1216" height="832" loading="lazy"></figure>
+  <div>
+    <p class="klein">Als Geschenk</p>
+    <h2 id="g-t" style="margin-top:14px">Das Geschenk, das <span>aufgeht.</span></h2>
+    <p>Für Weihnachten, Geburtstage oder einen Regentag: ein Set, mit dem Kinder und Erwachsene zusammen staunen.</p>
+    <ul><li>12 Farben in einer Schachtel</li><li>Funktioniert mit jedem Föhn</li><li>Gemeinsam basteln, ohne Chaos</li></ul>
+  </div>
+</section>
+
+<section class="kaufen" id="kaufen" aria-labelledby="k-t">
+  <div class="karte">
+    <div><p class="klein">inkflate Puff-Stifte</p><h2 id="k-t" style="margin-top:14px">Hol dir die <span>Wolken.</span></h2>
+      <ul><li>12 Puff-Stifte in 12 Farben</li><li>Malen, föhnen, PUFF!</li><li>Versand in die Schweiz</li></ul></div>
+    <div class="kauf">
+      <div class="preis"><b>CHF <span id="preisZahl">24.90</span></b><span>pro Set</span></div>
+      <p class="hinweis-preis">inkl. MwSt., zzgl. Versand</p>
+      <div class="menge"><button type="button" id="weniger" aria-label="Ein Set weniger">−</button><output id="menge" aria-live="polite">1</output><button type="button" id="mehr" aria-label="Ein Set mehr">+</button></div>
+      <button class="bt" type="button" id="inKorb">In den Warenkorb</button>
+      <p class="klein-text">Vorschau: Die Kasse wird mit dem Shop verbunden, bevor der Verkauf startet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fragen" id="fragen" aria-labelledby="f-t">
+  <h2 id="f-t">Fragen</h2>
+  <details><summary>Wie funktioniert das genau?</summary><p>Die Tinte enthält winzige Bläschen. Wenn sie warm wird, dehnen sie sich aus, und die Linie wird dick und weich. Einfach malen, kurz trocknen lassen und dann mit dem Föhn warm darüberblasen.</p></details>
+  <details><summary>Wie lange muss ich föhnen?</summary><p>Etwa eine Minute pro Zeichnung, mit warmer Luft und ein paar Zentimetern Abstand. Das Föhnen macht immer ein Erwachsener.</p></details>
+  <details><summary>Welches Papier ist am besten?</summary><p>Dickes Papier oder dünner Karton. Sehr dünnes Papier kann sich durch die Wärme wellen.</p></details>
+  <details><summary>Ab welchem Alter?</summary><p>Die genaue Altersangabe und die Sicherheitsnachweise für Spielzeug (EN 71 und CE) prüfen wir mit dem Lieferanten, bevor der Verkauf startet. Wir verkaufen nur mit gültigen Nachweisen.</p></details>
+  <details><summary>Wann wird geliefert?</summary><p>Die Lieferzeit geben wir an, sobald der Shop live ist.</p></details>
+</section>
+</main>
+
+<footer class="fuss">
+  <p class="slogan">Draw it. Dry it. <b>Puff it.</b></p>
+  <div class="gross-flaeche"><canvas id="fussWort" role="img" aria-label="Das Wort inkflate aus kleinen Perlen, die aufgehen"></canvas></div>
+  <div class="zeile"><span>© 2026 inkflate · Puff-Stifte</span><span>Impressum und Datenschutz folgen mit dem Shop</span></div>
+</footer>
+
+<div class="schublade" id="schublade" aria-hidden="true">
+  <div class="schleier" id="schleier"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="w-t">
+    <button class="zu" id="zu" type="button" aria-label="Warenkorb schliessen">✕</button>
+    <h3 id="w-t">Warenkorb</h3>
+    <div id="posten"></div>
+    <div class="summe"><span>Total</span><span id="summe">CHF 0.00</span></div>
+    <button class="bt sonne" type="button" disabled style="opacity:.6;cursor:not-allowed">Zur Kasse</button>
+    <p class="klein-text">Vorschau: Die Kasse ist noch nicht verbunden. Es wird nichts bestellt.</p>
+  </aside>
+</div>
+
+<template id="foehnSvg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fc2"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect x="40" y="46" width="16" height="44" rx="8" fill="#ff5fa2"/><rect x="40" y="70" width="16" height="6" fill="#e04a8b"/><path d="M14 22h44a24 24 0 0 1 0 48H14a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" fill="url(#fg)"/><circle cx="62" cy="46" r="15" fill="#fff" opacity=".9"/><circle cx="62" cy="46" r="9" fill="#ffd23f"/><path d="M-4 30h8M-8 46h12M-4 62h8" stroke="#3fa7ff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg></template>
+
+<script src="kit/gsap-3.14.2.min.js"></script><script src="kit/ScrollTrigger-3.14.2.min.js"></script><script src="kit/lenis-1.3.15.min.js"></script><script src="kit/three-0.181.2.min.js"></script><script src="kit/kit.js"></script>
+<script>
+KIT.iniciar();
+const FARBEN = [["Kirschrot","#ff4d4d"],["Orange","#ff9f1c"],["Sonnengelb","#ffd23f"],["Apfelgrün","#8fd14f"],["Tannengrün","#2fc26b"],["Himmelblau","#3fa7ff"],["Königsblau","#3355ff"],["Lila","#8a5cff"],["Rosa","#ff8fc2"],["Pink","#ff3d8b"],["Schokobraun","#a0613a"],["Schwarz","#2b2b36"]];
+const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".foehn").forEach((f) => f.appendChild(document.getElementById("foehnSvg").content.cloneNode(true)));
+
+/* ===== Puff-Malerei: Punkte, die unter Wärme zu kleinen Wolken aufgehen ===== */
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+const SPRITES = new Map();
+function sprite(farbe, d) {           // eine aufgegangene Perle: Licht oben links, Schatten unten
+  const k = farbe + d; if (SPRITES.has(k)) return SPRITES.get(k);
+  const c = document.createElement("canvas"), s = Math.ceil(d * 1.6); c.width = c.height = s; const x = c.getContext("2d"), m = s / 2, r = d / 2;
+  const [R, G, B] = hexRgb(farbe);
+  x.fillStyle = "rgba(29,42,92,.18)"; x.beginPath(); x.ellipse(m + r * .18, m + r * .34, r * .98, r * .9, 0, 0, 6.283); x.fill();
+  const g = x.createRadialGradient(m - r * .38, m - r * .42, r * .08, m, m, r);
+  g.addColorStop(0, `rgb(${Math.min(255, R + 110)},${Math.min(255, G + 110)},${Math.min(255, B + 110)})`);
+  g.addColorStop(.45, farbe); g.addColorStop(1, `rgb(${R * .62 | 0},${G * .62 | 0},${B * .62 | 0})`);
+  x.fillStyle = g; x.beginPath(); x.arc(m, m, r, 0, 6.283); x.fill();
+  SPRITES.set(k, c); return c;
+}
+class PuffFlaeche {
+  constructor(cv, opts) { this.cv = cv; this.x = cv.getContext("2d"); this.punkte = []; this.ab = opts.abstand || 7; this.dpr = Math.min(devicePixelRatio || 1, 2); this.groesse(); }
+  groesse() { const r = this.cv.getBoundingClientRect(); this.W = r.width; this.H = r.height; this.cv.width = Math.round(this.W * this.dpr); this.cv.height = Math.round(this.H * this.dpr); }
+  neuerPunkt(x, y, farbe) { this.punkte.push({x, y, farbe, p: 0, j: .82 + Math.random() * .36, ox: (Math.random() - .5) * this.ab * .35, oy: (Math.random() - .5) * this.ab * .35}); }
+  waerme(cx, cy, rad, dt) { let neu = 0; const r2 = rad * rad;
+    for (const q of this.punkte) { if (q.p >= 1) continue; const dx = q.x - cx, dy = q.y - cy, d2 = dx * dx + dy * dy; if (d2 < r2) { q.p = Math.min(1, q.p + dt * 1.9 * (1 - d2 / r2) * (.7 + q.j * .3)); neu++; } }
+    return neu; }
+  flach() { this.punkte.forEach((q) => { q.p = 0; }); }
+  zeichne() {
+    const x = this.x, a = this.ab; x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); x.clearRect(0, 0, this.W, this.H);
+    // 1) flache Tinte
+    for (const q of this.punkte) { if (q.p > .35) continue; x.fillStyle = q.farbe; x.globalAlpha = .95; x.beginPath(); x.arc(q.x, q.y, a * .72, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    // 2) aufgegangene Perlen, von oben nach unten (die unteren liegen davor)
+    for (const q of this.punkte) { if (q.p <= .02) continue; const e = 1 - Math.pow(1 - q.p, 3), d = a * (.9 + e * .95) * q.j;
+      const sp = sprite(q.farbe, Math.max(4, Math.round(d * this.dpr) / this.dpr)); x.globalAlpha = Math.min(1, q.p * 2.2);
+      x.drawImage(sp, q.x + q.ox * e - sp.width / 2, q.y + q.oy * e - sp.height / 2 - e * a * .25, sp.width, sp.height); }
+    x.globalAlpha = 1;
+  }
+}
+
+/* ===== HERO: PUFF! aus Punkten; der Mauszeiger ist der Föhn ===== */
+(() => {
+  const flaeche = document.getElementById("wortFlaeche"), cv = document.getElementById("puffWort"), foehn = document.getElementById("foehnHero"), tipp = document.getElementById("tipp");
+  const pf = new PuffFlaeche(cv, {abstand: 7}); const WORT = ["P", "U", "F", "F", "!"], FB = ["#ff4d4d", "#ff9f1c", "#ffd23f", "#2fc26b", "#3fa7ff"];
+  function baue() {
+    pf.groesse(); pf.punkte = []; const W = pf.W, H = pf.H; if (W < 20) return;
+    pf.ab = Math.max(5, Math.min(9, W / 150));
+    const m = document.createElement("canvas"); m.width = Math.round(W); m.height = Math.round(H); const x = m.getContext("2d");
+    let fs = 100; x.font = `400 ${fs}px "Bagel Fat One"`; const breite = x.measureText(WORT.join("")).width;
+    fs = Math.min(fs * W * .94 / breite, H * .92); x.font = `400 ${fs}px "Bagel Fat One"`; x.textBaseline = "alphabetic";
+    const ws = WORT.map((c) => x.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0); let px = (W - tot) / 2; const by = H / 2 + fs * .36;
+    const grenzen = []; WORT.forEach((c, i) => { x.fillStyle = "#000"; x.fillText(c, px, by); grenzen.push(px + ws[i]); px += ws[i]; });
+    const d = x.getImageData(0, 0, m.width, m.height).data, a = pf.ab;
+    for (let yy = 0; yy < m.height; yy += a) for (let xx = (yy / a & 1) ? a / 2 : 0; xx < m.width; xx += a) {
+      if (d[((yy | 0) * m.width + (xx | 0)) * 4 + 3] > 140) { const i = grenzen.findIndex((g) => xx < g); pf.neuerPunkt(xx, yy, FB[i < 0 ? 4 : i]); } }
+  }
+  let mx = -999, my = -999, ult = -1e9, drin = false, t0 = performance.now(), tAnt = t0;
+  flaeche.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = flaeche.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; ult = performance.now(); drin = true; });
+  flaeche.addEventListener("pointerleave", () => { drin = false; });
+  document.getElementById("nochmal").addEventListener("click", () => { pf.flach(); fertig = 0; });
+  let fertig = 0, sichtbar = true; new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; }).observe(flaeche);
+  const luft = [];
+  function bild(t) {
+    requestAnimationFrame(bild); if (!sichtbar) return; const dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
+    let fx = mx, fy = my, auto = !drin || t - ult > 2600;
+    if (auto) { const s = (t - t0) / 1000; fx = pf.W * (.5 + .45 * Math.sin(s * .55)); fy = pf.H * (.5 + .28 * Math.sin(s * 1.3)); }
+    // Föhn zeichnen + warme Luft
+    foehn.style.transform = `translate(${fx}px,${fy}px) rotate(${auto ? Math.sin((t - t0) / 600) * 6 : 0}deg)`;
+    const ax = fx - pf.ab * 2, ay = fy;   // die Luft kommt links aus der Düse
+    pf.waerme(ax - 40, ay, Math.max(60, pf.W * .07), dt);
+    if (Math.random() < .7) luft.push({x: ax, y: ay + (Math.random() - .5) * 20, vx: -120 - Math.random() * 80, l: 0});
+    pf.zeichne();
+    const x = pf.x; x.strokeStyle = "rgba(63,167,255,.35)"; x.lineWidth = 2; x.lineCap = "round";
+    for (let i = luft.length - 1; i >= 0; i--) { const w = luft[i]; w.l += dt; w.x += w.vx * dt; if (w.l > .45) { luft.splice(i, 1); continue; }
+      x.globalAlpha = 1 - w.l / .45; x.beginPath(); x.moveTo(w.x, w.y); x.quadraticCurveTo(w.x - 8, w.y - 4, w.x - 18, w.y); x.stroke(); }
+    x.globalAlpha = 1;
+    // alles aufgegangen? nach einer Pause wieder flach (nur im Auto-Modus)
+    if (auto) { const alle = pf.punkte.length && pf.punkte.every((q) => q.p >= 1); if (alle) { fertig += dt; if (fertig > 2.4) { pf.flach(); fertig = 0; } } }
+    if (!cv.dataset.pronto) cv.dataset.pronto = "1";
+  }
+  const los = () => { baue(); if (REDUZ) { pf.punkte.forEach((q) => { q.p = 1; }); pf.zeichne(); foehn.hidden = true; return; } requestAnimationFrame(bild); };
+  (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Bagel Fat One"').catch(() => {}) : Promise.resolve()).then(los);
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { baue(); if (REDUZ) { pf.punkte.forEach((q) => { q.p = 1; }); pf.zeichne(); } }, 150); });
+  if (matchMedia("(hover: none)").matches) tipp.lastChild.textContent = "Der Föhn macht's vor";
+})();
+
+/* ===== DAS SET in 3D: Schachtel mit 12 Stiften, ziehen zum Drehen, Farbe antippen ===== */
+(() => {
+  const buehne = document.getElementById("buehne"), cv = document.getElementById("setCv"), liste = document.getElementById("farben");
+  FARBEN.forEach(([n, h], i) => { const li = document.createElement("li"); li.innerHTML = `<button type="button" aria-pressed="false" data-i="${i}" style="--f:${h}"><i></i>${n}</button>`; liste.appendChild(li); });
+  let R; try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { document.documentElement.classList.add("ohne3d"); return; }
+  if (!R.getContext()) { document.documentElement.classList.add("ohne3d"); return; }
+  R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+  const szene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 50); cam.position.set(0, 1.6, 7.2); cam.lookAt(0, .2, 0);
+  szene.add(new THREE.HemisphereLight(0xffffff, 0xbcd8ff, 1.6));
+  const sonne = new THREE.DirectionalLight(0xffffff, 2.2); sonne.position.set(3, 5, 4); szene.add(sonne);
+  const gegen = new THREE.DirectionalLight(0xffe2f0, 1.1); gegen.position.set(-4, 2, -3); szene.add(gegen);
+  const gruppe = new THREE.Group(); szene.add(gruppe);
+  // Schachtel mit eigenem Etikett (aus Canvas, gestochen scharf)
+  // Etikett im gleichen Seitenverhältnis wie die Vorderseite der Schachtel (3.4 × 0.95)
+  const etikett = document.createElement("canvas"); etikett.width = 1024; etikett.height = 286; const e = etikett.getContext("2d");
+  const male = () => { e.fillStyle = "#3fa7ff"; e.fillRect(0, 0, 1024, 286);
+    for (let i = 0; i < 9; i++) { e.fillStyle = "rgba(255,255,255,.85)"; const x = 30 + i * 125, y = i % 2 ? 268 : 16; e.beginPath(); e.arc(x, y, 22, 0, 6.283); e.arc(x + 24, y - 6, 27, 0, 6.283); e.arc(x + 50, y, 20, 0, 6.283); e.fill(); }
+    e.textAlign = "center"; e.textBaseline = "middle"; e.fillStyle = "#1d2a5c"; e.font = '400 118px "Bagel Fat One"'; e.fillText("inkflate", 512, 122);
+    e.fillStyle = "#ffd23f"; e.font = '800 40px Nunito'; e.fillText("12 PUFF-STIFTE · MALEN · FÖHNEN · PUFF!", 512, 212); };
+  male();
+  const etTex = new THREE.CanvasTexture(etikett); etTex.colorSpace = THREE.SRGBColorSpace; etTex.anisotropy = 8;
+  const blau = new THREE.MeshStandardMaterial({color: 0x3fa7ff, roughness: .55}), innen = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .8});
+  const kiste = new THREE.Group(); gruppe.add(kiste);
+  const BW = 3.4, BH = .5, BT = 1.75;
+  const boden = new THREE.Mesh(new THREE.BoxGeometry(BW, .08, BT), innen); boden.position.y = -BH / 2; kiste.add(boden);
+  const vorn = new THREE.Mesh(new THREE.BoxGeometry(BW, BH * 1.9, .06), [blau, blau, blau, blau, new THREE.MeshStandardMaterial({map: etTex, roughness: .5}), blau]); vorn.position.set(0, BH * .2, BT / 2); kiste.add(vorn);
+  const hinten = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, .06), blau); hinten.position.set(0, 0, -BT / 2); kiste.add(hinten);
+  [-1, 1].forEach((s) => { const w = new THREE.Mesh(new THREE.BoxGeometry(.06, BH, BT), blau); w.position.set(s * BW / 2, 0, 0); kiste.add(w); });
+  const deckel = new THREE.Mesh(new THREE.BoxGeometry(BW, .06, BT), blau); deckel.geometry.translate(0, 0, BT / 2); deckel.position.set(0, BH / 2, -BT / 2 + .02); deckel.rotation.x = 0; kiste.add(deckel);
+  // 12 Stifte
+  const stifte = FARBEN.map(([n, h], i) => {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({color: h, roughness: .35, metalness: .02}), weiss = new THREE.MeshStandardMaterial({color: 0xf8f8f8, roughness: .5});
+    const koerper = new THREE.Mesh(new THREE.CylinderGeometry(.105, .105, 1.05, 32), mat); koerper.position.y = -.1; g.add(koerper);
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(.108, .108, .06, 32), weiss); ring.position.y = .44; g.add(ring);
+    const kappe = new THREE.Mesh(new THREE.CapsuleGeometry(.12, .36, 8, 24), mat); kappe.position.y = .72; g.add(kappe);
+    const clip = new THREE.Mesh(new THREE.BoxGeometry(.035, .32, .05), mat); clip.position.set(0, .7, .13); g.add(clip);
+    const ende = new THREE.Mesh(new THREE.SphereGeometry(.105, 24, 12, 0, 6.283, Math.PI / 2, Math.PI / 2), mat); ende.position.y = -.625; g.add(ende);
+    g.rotation.z = Math.PI / 2;                       // liegen in der Schachtel
+    const x0 = (i - 5.5) * .25; g.userData = {x0, raus: 0, ziel: 0}; g.position.set(0, -.05, 0); gruppe.add(g); return g;
+  });
+  // Stellung: in der Schachtel liegen sie quer; beim Scrollen stehen sie im Fächer auf
+  let auf = 0, spin = 0, dreh = -.5, dZiel = -.5, zieh = false, zx = 0, gewaehlt = -1;
+  function stelle(t) {
+    stifte.forEach((g, i) => {
+      const u = g.userData; u.raus += (u.ziel - u.raus) * .12;
+      const a = (i - 5.5) / 5.5, f = auf;
+      const liegX = 0, liegY = -.05, liegZ = (i - 5.5) * .135;                     // nebeneinander in der Schachtel
+      const steX = Math.sin(a * .9) * 1.85, steY = .95 + Math.cos(a * 1.2) * .35, steZ = -.2 - Math.abs(a) * .3;
+      g.position.set(liegX + (steX - liegX) * f, liegY + (steY - liegY) * f + u.raus * .55 + Math.sin(t * 1.5 + i) * .02 * f, liegZ + (steZ - liegZ) * f + u.raus * .4);
+      g.rotation.set(0, Math.PI / 2 * (1 - f), Math.PI / 2 * (1 - f) - a * .5 * f);
+    });
+    deckel.rotation.x = -Math.min(1, auf * 1.6) * 1.9;
+  }
+  if (window.ScrollTrigger && !REDUZ) ScrollTrigger.create({trigger: "#set", start: "top 70%", end: "center 45%", scrub: true, onUpdate: (s) => { auf = s.progress; }});
+  else auf = 1;
+  if (window.ScrollTrigger && !REDUZ) ScrollTrigger.create({trigger: "#set", start: "top bottom", end: "bottom top", scrub: true, onUpdate: (s) => { spin = s.progress; }});
+  buehne.addEventListener("pointerdown", (ev) => { zieh = true; zx = ev.clientX; buehne.setPointerCapture(ev.pointerId); });
+  buehne.addEventListener("pointermove", (ev) => { if (!zieh) return; dZiel += (ev.clientX - zx) * .01; zx = ev.clientX; });
+  buehne.addEventListener("pointerup", () => { zieh = false; }); buehne.addEventListener("pointercancel", () => { zieh = false; });
+  liste.addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (!b) return; const i = +b.dataset.i;
+    gewaehlt = gewaehlt === i ? -1 : i; liste.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", +o.dataset.i === gewaehlt ? "true" : "false"));
+    stifte.forEach((g, k) => { g.userData.ziel = k === gewaehlt ? 1 : 0; }); });
+  function groesse() { const r = buehne.getBoundingClientRect(); R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+  groesse(); addEventListener("resize", groesse);
+  let sichtbar = false; new IntersectionObserver(([en]) => { sichtbar = en.isIntersecting; }).observe(buehne);
+  const t0 = performance.now();
+  (function bild(now) { requestAnimationFrame(bild); if (!sichtbar) return; const t = (now - t0) / 1000;
+    if (!zieh && !REDUZ) dZiel += .0025; dreh += (dZiel - dreh) * .08; gruppe.rotation.y = dreh + spin * 2.6; gruppe.position.y = -.35 + Math.sin(t * .8) * .04;
+    stelle(t); R.render(szene, cam); if (!cv.dataset.pronto) cv.dataset.pronto = "1"; })(t0);
+  if (document.fonts) document.fonts.ready.then(() => { male(); etTex.needsUpdate = true; });
+})();
+
+/* ===== SELBER MALEN: zeichnen, dann föhnen ===== */
+(() => {
+  const blatt = document.getElementById("blatt"), cv = document.getElementById("malCv"), stifte = document.getElementById("stifte"), fb = document.getElementById("foehnBt"), foehn = document.getElementById("foehnBlatt"), leer = document.getElementById("leerHinweis");
+  const pf = new PuffFlaeche(cv, {abstand: 6}); let farbe = FARBEN[0][1], modus = "malen";
+  FARBEN.forEach(([n, h], i) => { const b = document.createElement("button"); b.type = "button"; b.style.setProperty("--f", h); b.setAttribute("aria-label", n); b.setAttribute("aria-pressed", i ? "false" : "true");
+    b.addEventListener("click", () => { farbe = h; stifte.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false")); setze("malen"); }); stifte.appendChild(b); });
+  function setze(m) { modus = m; fb.setAttribute("aria-pressed", m === "foehnen" ? "true" : "false"); fb.textContent = m === "foehnen" ? "Malen" : "Föhnen"; blatt.classList.toggle("foehnt", m === "foehnen"); foehn.hidden = m !== "foehnen"; }
+  fb.addEventListener("click", () => setze(modus === "malen" ? "foehnen" : "malen"));
+  document.getElementById("loeschen").addEventListener("click", () => { pf.punkte = []; leer.style.opacity = 1; setze("malen"); });
+  let unten = false, lx = 0, ly = 0, fx = -999, fy = -999;
+  const pos = (ev) => { const r = blatt.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+  const linie = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / (pf.ab * .8)));
+    for (let k = 1; k <= n; k++) { const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+      for (let j = 0; j < 3; j++) pf.neuerPunkt(x + (Math.random() - .5) * pf.ab * 1.3, y + (Math.random() - .5) * pf.ab * 1.3, farbe); } };
+  blatt.addEventListener("pointerdown", (ev) => { unten = true; blatt.setPointerCapture(ev.pointerId); [lx, ly] = pos(ev); [fx, fy] = [lx, ly]; if (modus === "malen") { linie(lx, ly, lx + .1, ly); leer.style.opacity = 0; } });
+  blatt.addEventListener("pointermove", (ev) => { const [x, y] = pos(ev); fx = x; fy = y; if (unten && modus === "malen") { linie(lx, ly, x, y); lx = x; ly = y; } });
+  addEventListener("pointerup", () => { unten = false; });
+  blatt.addEventListener("pointerleave", () => { if (!unten) { fx = -999; } });
+  // ohne Maus (Telefon): der Föhn folgt dem Finger, solange er auf dem Blatt ist
+  let tAnt = performance.now(), sichtbar = false; new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; }).observe(blatt);
+  (function bild(t) { requestAnimationFrame(bild); if (!sichtbar) return; const dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
+    if (modus === "foehnen" && fx > -900) { foehn.style.transform = `translate(${fx}px,${fy}px)`; pf.waerme(fx - 50, fy, Math.max(55, pf.W * .08), dt * (unten || matchMedia("(hover: hover)").matches ? 1 : 0)); }
+    pf.zeichne(); })(tAnt);
+  addEventListener("resize", () => { pf.groesse(); });
+  // Beispiel: eine kleine Wolke ist schon gemalt
+  requestAnimationFrame(() => { const W = pf.W, H = pf.H; if (W < 50) return; const cx = W * .5, cy = H * .5, s = Math.min(W, H) * .16;
+    const alt = farbe; farbe = "#3fa7ff"; let px = null, py = null;
+    for (let a = 0; a <= 6.4; a += .05) { const r = s * (1 + .28 * Math.max(0, Math.sin(a * 3))) , x = cx + Math.cos(a) * r * 1.5, y = cy + Math.sin(a) * r * .8; if (px !== null) linie(px, py, x, y); px = x; py = y; }
+    farbe = alt; leer.style.opacity = 0; });
+})();
+
+/* ===== FUSS: "inkflate" aus Perlen; geht auf, sobald man es sieht (und unter der Maus) ===== */
+(() => {
+  const cv = document.getElementById("fussWort"), fl = cv.parentElement; if (!cv) return;
+  const pf = new PuffFlaeche(cv, {abstand: 7}), WORT = [..."inkflate"], FB = ["#ff4d4d","#ff9f1c","#ffc21a","#2fc26b","#3fa7ff","#3355ff","#8a5cff","#ff3d8b"];
+  function baue() {
+    pf.groesse(); pf.punkte = []; const W = pf.W, H = pf.H; if (W < 20) return; pf.ab = Math.max(4.5, Math.min(8, W / 190));
+    const m = document.createElement("canvas"); m.width = Math.round(W); m.height = Math.round(H); const x = m.getContext("2d");
+    let fs = 100; x.font = `400 ${fs}px "Bagel Fat One"`; fs = Math.min(fs * W * .94 / x.measureText(WORT.join("")).width, H * .95); x.font = `400 ${fs}px "Bagel Fat One"`;
+    const ws = WORT.map((c) => x.measureText(c).width), tot = ws.reduce((a, b) => a + b, 0); let px = (W - tot) / 2; const by = H / 2 + fs * .34, gr = [];
+    WORT.forEach((c, i) => { x.fillText(c, px, by); gr.push(px + ws[i]); px += ws[i]; });
+    const d = x.getImageData(0, 0, m.width, m.height).data, a = pf.ab;
+    for (let yy = 0; yy < m.height; yy += a) for (let xx = (yy / a & 1) ? a / 2 : 0; xx < m.width; xx += a)
+      if (d[((yy | 0) * m.width + (xx | 0)) * 4 + 3] > 140) { const i = gr.findIndex((g) => xx < g); pf.neuerPunkt(xx, yy, FB[i < 0 ? 7 : i]); }
+  }
+  let welle = -1, mx = -999, my = -999, tAnt = performance.now(), sichtbar = false;
+  new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; if (sichtbar && welle < 0) welle = 0; }, {threshold: .4}).observe(fl);
+  fl.addEventListener("pointermove", (e) => { const r = fl.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  fl.addEventListener("pointerleave", () => { mx = -999; });
+  (document.fonts && document.fonts.load ? document.fonts.load('400 100px "Bagel Fat One"').catch(() => {}) : Promise.resolve()).then(() => {
+    baue(); if (REDUZ) { pf.punkte.forEach((q) => { q.p = 1; }); pf.zeichne(); return; }
+    (function bild(t) { requestAnimationFrame(bild); if (!sichtbar) return; const dt = Math.min(.05, (t - tAnt) / 1000); tAnt = t;
+      if (welle >= 0 && welle < 1.15) { welle += dt / 2.4; pf.waerme(pf.W * welle, pf.H / 2, pf.H * .9, dt * 1.4); }
+      if (mx > -900) pf.waerme(mx, my, Math.max(50, pf.W * .06), dt);
+      pf.zeichne(); })(tAnt);
+  });
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { baue(); welle = 0; }, 150); });
+})();
+
+/* ===== WARENKORB (Vorschau, ohne Kasse) ===== */
+(() => {
+  const PREIS = 24.90; let menge = 1, korb = 0;
+  try { korb = +localStorage.getItem("inkflate-korb") || 0; } catch (e) {}
+  const zahl = document.getElementById("korbZahl"), out = document.getElementById("menge"), sch = document.getElementById("schublade");
+  const chf = (v) => "CHF " + v.toFixed(2);
+  function zeige() { zahl.textContent = korb; zahl.classList.toggle("da", korb > 0); out.textContent = menge;
+    document.getElementById("posten").innerHTML = korb ? `<div class="posten"><div class="bildchen"></div><div><b>inkflate Puff-Stifte · 12 Farben</b><span>${korb} × ${chf(PREIS)}</span></div></div>` : '<p class="leer">Noch leer. Die Wolken warten.</p>';
+    document.getElementById("summe").textContent = chf(korb * PREIS); try { localStorage.setItem("inkflate-korb", korb); } catch (e) {} }
+  document.getElementById("mehr").addEventListener("click", () => { menge = Math.min(9, menge + 1); zeige(); });
+  document.getElementById("weniger").addEventListener("click", () => { menge = Math.max(1, menge - 1); zeige(); });
+  const auf = () => { sch.classList.add("offen"); sch.setAttribute("aria-hidden", "false"); document.getElementById("zu").focus(); };
+  const zu = () => { sch.classList.remove("offen"); sch.setAttribute("aria-hidden", "true"); };
+  document.getElementById("inKorb").addEventListener("click", () => { korb = Math.min(20, korb + menge); zeige(); auf(); });
+  document.getElementById("korbBt").addEventListener("click", auf);
+  document.getElementById("zu").addEventListener("click", zu); document.getElementById("schleier").addEventListener("click", zu);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") zu(); });
+  zeige();
+})();
+</script>
+</body>
+</html>
